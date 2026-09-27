@@ -143,12 +143,12 @@ def get_current_user_profile(user: models.User = Depends(get_current_user)):
 
 @router.post("/demo-seed")
 def seed_demo_profile(db: Session = Depends(get_db)):
-    user = db.query(models.User).filter(models.User.email == "himangi@example.com").first()
+    user = db.query(models.User).filter(models.User.email == "xaidmoris@gmail.com").first()
     if not user:
         user = models.User(
             id="usr-himangi-gupta-2026",
             full_name="Himangi Gupta",
-            email="himangi@example.com",
+            email="xaidmoris@gmail.com",
             hashed_password=get_password_hash("legacy2026"),
             phone="+919876543210"
         )

@@ -7,7 +7,7 @@ export default function LoginPage() {
   const { login, loginDemo } = useContext(AuthContext);
   const [isSignIn, setIsSignIn] = useState(true);
   const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('himangi@example.com');
+  const [email, setEmail] = useState('xaidmoris@gmail.com');
   const [password, setPassword] = useState('legacy2026');
   const [phone, setPhone] = useState('+919876543210');
   const [showPassword, setShowPassword] = useState(false);
@@ -123,7 +123,7 @@ export default function LoginPage() {
               Your digital life deserves a thoughtful afterlife.
             </h1>
             <p className="text-base md:text-lg text-[#8A9E91] font-normal leading-relaxed max-w-lg pt-2">
-              Decide what happens to your accounts, memories and assets — while you are still in control.
+              Decide what happens to your accounts, memories and assets ï¿½ while you are still in control.
             </p>
           </div>
         </div>
@@ -208,7 +208,7 @@ export default function LoginPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="himangi@example.com"
+                  placeholder="xaidmoris@gmail.com"
                   required
                   className="w-full bg-[#060C08] border border-[#16291C] rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#34D399] transition-colors"
                 />

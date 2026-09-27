@@ -64,7 +64,7 @@ npm run dev
 
 ### 4. Demo Login
 
-- **Email**: himangi@example.com
+- **Email**: xaidmoris@gmail.com
 - **Password**: legacy2026
 - Or click **"Try the demo account"** button for instant access
 
