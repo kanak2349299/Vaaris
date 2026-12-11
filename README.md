@@ -1,45 +1,42 @@
-# Vaaris - Digital Legacy Management Platform
+# Vaaris — Digital Legacy Management
 
-> **"Your Data. Your Wishes. Your Legacy."**
+Vaaris helps people document what should happen to their digital assets and how trusted nominees can receive access. It includes an encrypted vault, a digital-asset inventory, nominee planning, recovery workflows, and an evidence-led proof-of-death review flow.
 
-Vaaris empowers you to decide in advance what should happen to your digital assets (emails, social media, cloud files, crypto wallets, important documents) when you are no longer available. It enables secure, verified handover to trusted nominees using **Shamir's Secret Sharing** cryptography and a multi-stage posthumous verification pipeline.
+## Features
 
----
+- **Account-specific setup:** Registration creates an empty account. Example nominees and assets are available only in the explicitly selected demo account.
+- **Legacy planner and graph:** Track accounts, subscriptions, cloud storage, domains, wallets, important files, actions, and nominee assignments. The graph uses only the inventory you enter; Vaaris does not scan private accounts.
+- **Proof-of-death review:** Record independent evidence references, compare corroborating and conflicting findings, request human review, and record an approval or rejection with a hash-linked audit trail. Beneficiary-facing proof contains the decision hash, not source documents.
+- **Encrypted vault:** Sensitive fields are encrypted in the browser before upload. The API stores ciphertext and nominee-sealed recovery shares.
+- **Adaptive trustee recovery:** Split the vault key across 2–5 nominees with a threshold from 2 up to the share count. Changing an existing vault's policy requires recovering it and rotating the encryption key and all shares together.
+- **Nominees and heir portal:** Assign assets, manage access instructions, and provide a nominee-facing portal.
+- **Verification triggers and notifications:** Explore the multi-stage handover flow and notification integrations/simulator.
 
-## Key Features
+## User flow
 
-- **Secure Authentication** - JWT-based login with bcrypt password hashing
-- **Legacy Planner** - Register digital assets with desired actions (Transfer, Archive, Memorialize, Delete)
-- **Trusted Nominees** - Designate heirs with unique access tokens and relationship metadata
-- **Shamir's Secret Sharing Vault** - Split vault recovery secrets into 3 cryptographic shares (2-of-3 threshold)
-- **4-Stage Verification Trigger** - Simulated posthumous pipeline (Trigger > Grace Period > Verification > Handover)
-- **WhatsApp Notifications** - Twilio API integration with realistic mock simulator fallback
-- **Heir Portal** - Standalone secure view for nominees to receive inherited assets and instructions
-- **Interactive Cursor Glow** - Premium ambient lighting that follows cursor movement across all pages
+```mermaid
+flowchart TD
+    A[Register or sign in] --> B[Document assets]
+    B --> C[Add nominees and assign assets]
+    C --> D[Create encrypted vault]
+    D --> E[Choose trustee count and recovery threshold]
+    E --> F[Encrypt data in browser and seal one share per nominee]
+    F --> G[Store ciphertext and sealed shares on API]
+    B --> H[Review digital legacy graph]
+    I[Add independent evidence references] --> J[Compare evidence and flag conflicts]
+    J --> K[Request human review]
+    K --> L[Record approval or rejection and audit proof]
+    L --> M[Share decision proof without source documents]
+```
 
----
+## Local development
 
-## Tech Stack
+### Requirements
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | React 18, Vite, Tailwind CSS, Lucide Icons |
-| Backend | Python 3.11, FastAPI, SQLAlchemy, Pydantic v2 |
-| Database | SQLite (zero-config) + Supabase PostgreSQL (production) |
-| Crypto | Shamir's Secret Sharing over GF(2^521 - 1) Mersenne Prime |
-| Notifications | Twilio WhatsApp API + High-Fidelity Mock Simulator |
-| Security | JWT, bcrypt, zero plain-text 3rd party passwords |
+- Python 3.11 or newer
+- Node.js 18 or newer and npm
 
----
-
-## Quick Start (Local Development)
-
-### Prerequisites
-- Python 3.11+
-- Node.js 18+
-- npm
-
-### 1. Backend Setup
+### Backend
 
 ```bash
 cd backend
@@ -47,9 +44,11 @@ pip install -r requirements.txt
 python -m uvicorn app.main:app --reload --port 8000
 ```
 
-The backend auto-creates the SQLite database and seeds demo data on first run.
+The API creates its configured database on startup. Configure database and optional integration credentials through environment variables; do not commit `.env` files.
 
-### 2. Frontend Setup
+### Frontend
+
+In another terminal:
 
 ```bash
 cd frontend
@@ -64,7 +63,7 @@ npm run dev
 
 ### 4. Demo Login
 
-- **Email**: xaidmoris@gmail.com
+- **Email**: himangi@example.com
 - **Password**: legacy2026
 - Or click **"Try the demo account"** button for instant access
 
