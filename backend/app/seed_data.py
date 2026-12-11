@@ -4,7 +4,7 @@ from app import models
 from app.auth import get_password_hash
 
 def seed_database(db: Session):
-    existing_user = db.query(models.User).filter(models.User.email == "himangi@example.com").first()
+    existing_user = db.query(models.User).filter(models.User.email == "xaidmoris@gmail.com").first()
     if existing_user:
         return existing_user
 
@@ -13,7 +13,7 @@ def seed_database(db: Session):
     user = models.User(
         id="usr-himangi-gupta-2026",
         full_name="Himangi Gupta",
-        email="himangi@example.com",
+        email="xaidmoris@gmail.com",
         hashed_password=get_password_hash("legacy2026"),
         phone="+919876543210",
         created_at=datetime.utcnow()

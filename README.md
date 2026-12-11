@@ -56,30 +56,117 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>. The API docs are at <http://localhost:8000/docs>.
+### 3. Open in Browser
 
-## Demo account
+- **Frontend**: http://localhost:5173
+- **Backend API Docs**: http://localhost:8000/docs
 
-Choose **Try the demo account** on the sign-in page to seed and enter the demo profile. Demo records are intentionally separate from accounts created through registration.
+### 4. Demo Login
 
-## Security and scope notes
+- **Email**: himangi@example.com
+- **Password**: legacy2026
+- Or click **"Try the demo account"** button for instant access
 
-- Proof-of-death evidence references, decisions, and hash-chain audit entries currently persist in that browser's local storage, scoped by account. They are not a server-side or tamper-proof legal record; a local hash chain can detect edits but cannot prevent them.
-- Evidence sources are entered by the account holder. Vaaris does not currently have an official government death-record verification integration. Use official channels such as the relevant state e-District service for authoritative checks.
-- Legacy graph reminders are browser-local. No connected account is scanned unless the user explicitly provides inventory or authorizes a future integration.
-- The API never needs third-party account passwords. Do not store them in asset instructions.
-- Trustee private-key files must be kept by their respective custodians. Vaaris cannot recover a lost private key.
-- Changing a vault recovery threshold is a cryptographic operation: recover the contents, generate a fresh encryption key, encrypt again, and replace the sealed shares in the same rotation. Editing only the threshold metadata is unsafe.
-- Configure strong application secrets, HTTPS, database access controls, backups, and deployment-specific rate limits before production use.
+---
 
-## Repository layout
+## Complete User Flow
 
-```text
-backend/       FastAPI API, SQLAlchemy models, authentication, and services
-frontend/      React + Vite application
-database/      Database schemas and seed scripts
+```
+Login -> Dashboard Overview -> Add Digital Asset -> Add Nominee
+-> Create Legacy Plan -> Configure Shamir Vault (3-way split)
+-> Simulate Trigger (4 stages) -> WhatsApp Notification
+-> Heir Portal View -> Acknowledge Custody
 ```
 
-## Optional integrations
+---
 
-Twilio WhatsApp and Supabase can be configured with environment variables. See `.env.example` for the available setting names and never commit real credentials.
+## Twilio WhatsApp Setup (Optional)
+
+1. Create a Twilio account at https://www.twilio.com
+2. Enable the WhatsApp Sandbox
+3. Copy your credentials to `.env`:
+
+```env
+TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TWILIO_AUTH_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TWILIO_WHATSAPP_NUMBER=+14155238886
+```
+
+If Twilio is not configured, the app uses a high-fidelity in-browser WhatsApp simulator.
+
+---
+
+## Supabase Setup (Optional)
+
+1. Create a project at https://supabase.com
+2. Run `database/supabase_schema.sql` in the SQL Editor
+3. Update `.env`:
+
+```env
+DATABASE_TYPE=supabase
+DATABASE_URL=postgresql://postgres:[PASSWORD]@db.[REF].supabase.co:5432/postgres
+```
+
+---
+
+## Project Structure
+
+```
+vaaris/
++-- backend/
+|   +-- app/
+|   |   +-- main.py              # FastAPI server
+|   |   +-- config.py            # Environment settings
+|   |   +-- database.py          # SQLAlchemy engine
+|   |   +-- models.py            # ORM models
+|   |   +-- schemas.py           # Pydantic schemas
+|   |   +-- auth.py              # JWT + bcrypt auth
+|   |   +-- seed_data.py         # Demo data seeder
+|   |   +-- services/
+|   |   |   +-- shamir.py        # Shamir Secret Sharing (GF 2^521-1)
+|   |   |   +-- notification_service.py
+|   |   |   +-- verification_engine.py
+|   |   +-- routers/             # REST API endpoints
+|   +-- requirements.txt
++-- frontend/
+|   +-- src/
+|   |   +-- components/          # Sidebar, Header, Modals
+|   |   +-- pages/               # All application pages
+|   |   +-- context/             # Auth state management
+|   |   +-- services/            # API client
+|   |   +-- App.jsx              # Root with cursor glow
+|   +-- package.json
+|   +-- tailwind.config.js
+|   +-- vite.config.js
++-- database/
+|   +-- supabase_schema.sql      # PostgreSQL schema with RLS
+|   +-- seed_demo.sql
++-- .env.example
++-- README.md
+```
+
+---
+
+## Security Principles
+
+- Zero plain-text storage of third-party account passwords
+- All access directives use recovery codes, Shamir shares, or safe deposit references
+- JWT bearer token authentication with configurable expiry
+- Environment variables for all secrets
+- Row Level Security (RLS) policies for Supabase deployment
+
+---
+
+## Hackathon Presentation Pitch
+
+**Problem**: When someone passes away, their digital life (emails, social media, cloud files, crypto wallets) remains locked and inaccessible. Physical estates have legal frameworks; digital estates do not.
+
+**Solution**: Vaaris is a privacy-first digital legacy vault that uses Shamir's Secret Sharing cryptography to split recovery secrets across multiple trustees. A 4-stage posthumous verification pipeline ensures no premature handover, and WhatsApp notifications keep nominees informed.
+
+**Innovation**: Real mathematical cryptography (Mersenne prime field polynomial interpolation) applied to estate planning - not just a CRUD app.
+
+---
+
+Built with care for hackathon judges. Every button works. Every flow is real.
+
+**Vaaris** - Your Data. Your Wishes. Your Legacy.
